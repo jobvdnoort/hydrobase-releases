@@ -13,6 +13,24 @@
 Head over to the **[Releases page](https://github.com/jobvdnoort/hydrobase-releases/releases)** to download the latest installer:
 * **Windows (ARM64 & x64):** `Hydrobase-0.1.0-alpha.1-windows-....msi`
 * **macOS (Apple Silicon):** `Hydrobase-0.1.0-alpha.1-macos.dmg`
+___
+
+### 🖥️ Screenshots
+
+Color legend editor:
+<img width="658" height="767" alt="Screenshot 2026-12-15 at 19 59 38" src="https://github.com/user-attachments/assets/bc76bbb8-2065-4d72-ae39-fdc8059b1027" />
+
+Quick cross-section tool:
+<img width="1152" height="810" alt="Screenshot 2026-12-15 at 20 00 54" src="https://github.com/user-attachments/assets/f3dea369-c2a6-41c8-909e-9d46476a381c" />
+
+Quick volume tool:
+<img width="1150" height="807" alt="Screenshot 2026-12-15 at 20 01 36" src="https://github.com/user-attachments/assets/4b5536cf-5a63-4336-896f-bd7d1152a344" />
+
+Quick cross-section tool with quick volume:
+<img width="1152" height="811" alt="Screenshot 2026-12-15 at 20 02 08" src="https://github.com/user-attachments/assets/bf8b4053-0253-4bd6-aacb-b9ed56de96c4" />
+
+Project explorer:
+<img width="1120" height="648" alt="Screenshot 2026-12-15 at 20 02 35" src="https://github.com/user-attachments/assets/e08c2d2f-63fd-4121-93c4-2c302b242fcb" />
 
 ---
 
