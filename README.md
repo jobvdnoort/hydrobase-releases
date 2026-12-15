@@ -3,45 +3,69 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-blue)
 ![Status](https://img.shields.io/badge/release-v0.1.0--alpha.1-orange)
 
-**Snelle software voor survey, terreinmodellering en uitvoering** — bathymetrie, grids, profielen en volumes, gebouwd in Rust met GPU-versnelde kaartweergave.
+**Fast software for hydrographic survey, terrain modelling, and dredging execution** — bathymetry, grids, cross-sections, and volumes, built in Rust with GPU-accelerated map rendering.
 
-> ### ⬇️ Downloaden
-> Ga naar de **[Releases-pagina](https://github.com/jobvdnoort/hydrobase-releases/releases)** om de nieuwste installer te downloaden:
-> * **Windows (ARM64 & x64):** `Hydrobase-0.1.0-alpha.1-windows-....msi`
-> * **macOS (Apple Silicon):** `Hydrobase-0.1.0-alpha.1-macos.dmg`
+> **About this project:** Hydrobase is an independent passion project born out of years of hands-on experience with various survey and terrain modelling packages in the maritime industry. The goal is to bring together the best ideas and workflows from all of them into one fast, clean, and modern application.
 
 ---
 
-## Wat zit er in deze alpha-versie?
-
-* **Projectopslag (`.hydrodb`):** Lokale SQLite-projectdatabases met onveranderlijke versies, herkomstregistratie en undo/redo.
-* **Import & Beeldmateriaal:** Inlezen van `XYZ` / `CSV` / `TXT`, ongecomprimeerde `LAS` (1.2–1.4) en getegelde `GeoTIFF` (hoogtemodellen én luchtfoto's), inclusief meerdere bestanden tegelijk.
-* **Geodesie & Basemaps:** Ingebouwde **RDNAPTRANS™2018**-transformaties, de *Coordinate Converter* en optionele achtergrondkaarten (OpenStreetMap, PDOK BRT-Achtergrondkaart en PDOK Luchtfoto).
-* **Analyse & Bewerking:**
-  * *Quick cross-section* met live dwarsprofiel, verschilweergave ($A - B$) en los venster (*Pop out*).
-  * *Quick volume* binnen tijdelijke gebieden of *Polygon Sets* (cut, fill en netto).
-  * *Interpolate / Fill gaps* (IDW, TIN Linear, Natural Neighbour en Minimum Curvature).
-  * Live GPU-verschilweergave, bewerkbare kleurenschalen en de *Project Explorer* met prullenbak.
+### ⬇️ Download
+Head over to the **[Releases page](https://github.com/jobvdnoort/hydrobase-releases/releases)** to download the latest installer:
+* **Windows (ARM64 & x64):** `Hydrobase-0.1.0-alpha.1-windows-....msi`
+* **macOS (Apple Silicon):** `Hydrobase-0.1.0-alpha.1-macos.dmg`
 
 ---
 
-## Installatie-instructies
+## What's in this alpha release?
+
+* **Project Storage (`.hydrodb`):** Single-file local SQLite project databases with immutable versions, full provenance tracking, and undo/redo.
+* **Import & Imagery:** Import `XYZ` / `CSV` / `TXT`, uncompressed `LAS` (1.2–1.4), and tiled `GeoTIFF` files (both elevation models and RGBA imagery), including multi-file import into a single surface.
+* **Geodesy & Basemaps:** Built-in **RDNAPTRANS™2018** transformations, the *Coordinate Converter*, and optional background maps (OpenStreetMap, PDOK BRT-Achtergrondkaart, and PDOK Aerial Imagery).
+* **Analysis & Editing:**
+  * *Quick cross-section* with a live profile strip, difference readout ($A - B$), and a detachable window (*Pop out*).
+  * *Quick volume* within temporary areas or *Polygon Sets* (cut, fill, and net volumes).
+  * *Interpolate / Fill gaps* (IDW, TIN Linear, Natural Neighbour, and Minimum Curvature).
+  * Live GPU difference view, customizable colour scales, and the *Project Explorer* with a recoverable trash bin.
+
+---
+
+## Roadmap — What's next?
+
+This is an actively growing project. Without fixed release dates, the following features are planned:
+
+* **Near term:**
+  * *Projection Editor* for custom coordinate systems and geoid models.
+  * *Surface Calculator* to combine surfaces and channels using formulas.
+  * Tidal correction using imported tide series.
+  * Importing new survey data directly as a new version of an existing dataset.
+* **Next up (dredging & terrain models):**
+  * Main survey workflow to update a continuous seabed model with progress surveys.
+  * Comprehensive volume reports per dredging section (including overdepth, tolerances, and export to PDF/Excel).
+  * Cross-section sets along an alignment with chainage, plus contour generation.
+  * TIN triangulation with breaklines, a TIN editor, and export to machine guidance systems (including LandXML).
+* **Longer term:**
+  * 3D viewport supporting large point clouds (`LAZ`) and aerial imagery.
+  * Server and web interface for sharing projects and published versions live across a team.
+
+---
+
+## Installation Instructions
 
 ### Windows
-1. Download het `.msi`-installatiebestand vanaf de [Releases-pagina](https://github.com/jobvdnoort/hydrobase-releases/releases).
-2. Dubbelklik op het bestand om Hydrobase te installeren in `C:\Program Files\Hydrobase\` (inclusief Startmenu-snelkoppeling en `.hydrodb`-bestandskoppeling).
-3. **Windows SmartScreen:** Omdat deze alpha-versie met een zelf-ondertekend certificaat is ondertekend, geeft Windows bij het openen mogelijk een melding. Klik op **Meer informatie** → **Toch uitvoeren**.
+1. Download the `.msi` installer from the [Releases page](https://github.com/jobvdnoort/hydrobase-releases/releases).
+2. Double-click the file to install Hydrobase to `C:\Program Files\Hydrobase\` (includes a Start Menu shortcut and `.hydrodb` file association).
+3. **Windows SmartScreen:** Because this is an independent hobby project signed with a self-signed certificate, Windows may display a warning on first launch. Click **More info** → **Run anyway**.
 
 ### macOS
-1. Download het `.dmg`-installatiebestand vanaf de [Releases-pagina](https://github.com/jobvdnoort/hydrobase-releases/releases).
-2. Open het `.dmg`-bestand en sleep **Hydrobase** naar de map **Applications** (*Programma's*).
-3. **macOS Gatekeeper:** Klik de eerste keer met de **rechtermuisknop** (of `Ctrl` + klik) op **Hydrobase** in *Applications* en kies **Open** (of sta de app eenmalig toe via *Systeeminstellingen → Privacy en beveiliging*).
+1. Download the `.dmg` disk image from the [Releases page](https://github.com/jobvdnoort/hydrobase-releases/releases).
+2. Open the `.dmg` file and drag **Hydrobase** into your **Applications** folder.
+3. **macOS Gatekeeper:** On first launch, **right-click** (or `Control` + click) **Hydrobase** in *Applications* and choose **Open** (or allow it once via *System Settings → Privacy & Security*).
 
 ---
 
-## Waar staan mijn projecten?
+## Where are my projects stored?
 
-* **Windows:** `Documenten\Hydrobase\<projectnaam>.hydrodb`
-* **macOS:** `~/Documents/Hydrobase/<projectnaam>.hydrodb`
+* **Windows:** `Documents\Hydrobase\<project-name>.hydrodb`
+* **macOS:** `~/Documents/Hydrobase/<project-name>.hydrodb`
 
-> **Alpha-testversie:** Onderdelen zoals de *Projection Editor*, *Surface Calculator* en getijcorrectie volgen in komende releases. Kom je een foutmelding tegen? Klik dan onderin de statusbalk van Hydrobase op het meldingenlogboek en deel de melding.
+> **Feedback & Bug Reports:** Run into an error or have practical feedback from the field? Click the notification log in the bottom status bar of Hydrobase or open an issue on this page.
